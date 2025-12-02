@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Educational Blog — Basic HTML</title>
+  <!--
+    Basic single-file HTML blog (no JavaScript, no server required).
+    - Categories are linked to page sections so users can jump to them.
+    - Tags are simple anchor links that point to the first post containing that tag.
+    - Comment form uses mailto: to open the user's email client (since there's no server).
+    To make this fully functional you would need a backend or JavaScript + storage.
+  -->
+  <style>
+    /* Minimal inline styling for readability only (still within the HTML file). */
+    body{font-family: Arial, Helvetica, sans-serif;line-height:1.5;color:#111;margin:0;padding:0}
+    header{background:#f4f4f4;padding:20px 16px;border-bottom:1px solid #ddd}
+    .container{max-width:900px;margin:20px auto;padding:0 16px}
+    nav a{margin-right:12px;text-decoration:none;color:#0366d6}
+    .post{border-bottom:1px solid #eee;padding:18px 0}
+    .meta{font-size:0.9rem;color:#555}
+    .tags a{margin-right:8px;font-size:0.9rem;text-decoration:none;color:#666}
+    aside{background:#fbfbfb;padding:12px;border:1px solid #eee}
+    footer{text-align:center;padding:20px;color:#666;font-size:0.9rem}
+    form input, form textarea{width:100%;padding:8px;margin:6px 0;border:1px solid #ccc}
+    .grid{display:flex;gap:16px}
+    .col{flex:1}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Educational Blog</h1>
+      <p>Topics: <strong>Technology</strong> · <strong>Health</strong> · <strong>Finance</strong></p>
+      <nav>
+        <a href="#all-posts">All posts</a>
+        <a href="#category-technology">Technology</a>
+        <a href="#category-health">Health</a>
+        <a href="#category-finance">Finance</a>
+        <a href="#tags">Tags</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <div class="col">
+        <section id="all-posts">
+
+          <article class="post" id="post-1" data-category="Technology" data-tags="AI,Beginner">
+            <h2>Getting Started with Artificial Intelligence</h2>
+            <p class="meta">Category: <a href="#category-technology">Technology</a> | Published: 2025-12-02</p>
+            <p>Short intro to AI for beginners — explain concepts simply, provide resources and ethical considerations.</p>
+            <p class="tags">Tags: <a href="#tag-AI">AI</a> <a href="#tag-Beginner">Beginner</a></p>
+            <p><a href="#comments-post-1">Read / Add comments</a></p>
+          </article>
+
+          <article class="post" id="post-2" data-category="Health" data-tags="Nutrition,Wellness">
+            <h2>5 Simple Nutrition Habits for Busy People</h2>
+            <p class="meta">Category: <a href="#category-health">Health</a> | Published: 2025-11-22</p>
+            <p>Practical nutrition tips anyone can follow. Focus on meals, hydration, and smart snacking.</p>
+            <p class="tags">Tags: <a href="#tag-Nutrition">Nutrition</a> <a href="#tag-Wellness">Wellness</a></p>
+            <p><a href="#comments-post-2">Read / Add comments</a></p>
+          </article>
+
+          <article class="post" id="post-3" data-category="Finance" data-tags="Saving,Investing">
+            <h2>Beginner's Guide to Saving and Investing</h2>
+            <p class="meta">Category: <a href="#category-finance">Finance</a> | Published: 2025-10-15</p>
+            <p>Overview of saving strategies, emergency funds, and simple investment vehicles for new investors.</p>
+            <p class="tags">Tags: <a href="#tag-Saving">Saving</a> <a href="#tag-Investing">Investing</a></p>
+            <p><a href="#comments-post-3">Read / Add comments</a></p>
+          </article>
+
+        </section>
+
+        <section id="comments">
+
+          <h3 id="comments-post-1">Comments for: Getting Started with Artificial Intelligence</h3>
+          <p>No comments yet (static demo).</p>
+
+          <!-- Comment form uses mailto: so user's email client opens with the comment content.
+               This is the simplest way to collect comments without a server. -->
+          <form action="mailto:blog@example.com" method="GET" enctype="text/plain">
+            <label for="name1">Your name</label>
+            <input id="name1" name="name" type="text" placeholder="Your name">
+
+            <label for="email1">Your email</label>
+            <input id="email1" name="email" type="email" placeholder="you@example.com">
+
+            <label for="message1">Comment</label>
+            <textarea id="message1" name="message" rows="5" placeholder="Write your comment here..."></textarea>
+
+            <input type="submit" value="Send comment via email">
+          </form>
+
+          <hr>
+
+          <h3 id="comments-post-2">Comments for: 5 Simple Nutrition Habits</h3>
+          <p>No comments yet (static demo).</p>
+          <form action="mailto:blog@example.com" method="GET" enctype="text/plain">
+            <label for="name2">Your name</label>
+            <input id="name2" name="name" type="text" placeholder="Your name">
+            <label for="email2">Your email</label>
+            <input id="email2" name="email" type="email" placeholder="you@example.com">
+            <label for="message2">Comment</label>
+            <textarea id="message2" name="message" rows="5" placeholder="Write your comment here..."></textarea>
+            <input type="submit" value="Send comment via email">
+          </form>
+
+          <hr>
+
+          <h3 id="comments-post-3">Comments for: Beginner's Guide to Saving and Investing</h3>
+          <p>No comments yet (static demo).</p>
+          <form action="mailto:blog@example.com" method="GET" enctype="text/plain">
+            <label for="name3">Your name</label>
+            <input id="name3" name="name" type="text" placeholder="Your name">
+            <label for="email3">Your email</label>
+            <input id="email3" name="email" type="email" placeholder="you@example.com">
+            <label for="message3">Comment</label>
+            <textarea id="message3" name="message" rows="5" placeholder="Write your comment here..."></textarea>
+            <input type="submit" value="Send comment via email">
+          </form>
+
+        </section>
+
+      </div>
+
+      <aside class="col" aria-label="Sidebar">
+        <section id="categories" class="aside-section">
+          <h3>Categories</h3>
+          <ul>
+            <li><a href="#category-technology">Technology</a></li>
+            <li><a href="#category-health">Health</a></li>
+            <li><a href="#category-finance">Finance</a></li>
+          </ul>
+        </section>
+
+        <section id="tags" class="aside-section">
+          <h3>Tags</h3>
+          <p>
+            <a id="tag-AI" href="#post-1">AI</a> ·
+            <a id="tag-Beginner" href="#post-1">Beginner</a> ·
+            <a id="tag-Nutrition" href="#post-2">Nutrition</a> ·
+            <a id="tag-Wellness" href="#post-2">Wellness</a> ·
+            <a id="tag-Saving" href="#post-3">Saving</a> ·
+            <a id="tag-Investing" href="#post-3">Investing</a>
+          </p>
+        </section>
+
+        <section id="about" class="aside-section">
+          <h3>About this blog</h3>
+          <p>This is a simple educational blog demo built with only basic HTML. To collect comments, use the forms above — they will open your email client. For search, dynamic tag filtering, or persistent comments you need a server or JavaScript + storage.</p>
+        </section>
+
+      </aside>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© Educational Blog — Basic HTML Demo</p>
+    </div>
+  </footer>
+
+</body>
+</html>
